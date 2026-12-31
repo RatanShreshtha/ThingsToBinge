@@ -1,24 +1,18 @@
 <script setup lang="ts">
-import { storeToRefs } from 'pinia';
-
-import { useSuggestionStore } from '~/stores/suggestion';
 import useContent from '~~/composables/useContent';
 import useSuggestion from '~~/composables/useSuggestion';
-const store = useSuggestionStore();
-const { storeSuggestedContent } = store;
-const { sharePopup } = storeToRefs(store);
 
 definePageMeta({
-  middleware: ['ip-geo-location', 'validate-type', 'validate-genre']
+  middleware: ['validate-type', 'validate-genre']
 });
 
 const route = useRoute();
-const { genre, type } = route.params;
+const { genre, type } = route.params as { genre: string; type: string };
 
 const id = await useSuggestion(genre, type);
 const content = await useContent(type, id);
 
-storeSuggestedContent(content);
+const sharing = ref(false);
 </script>
 
 <template>
@@ -28,11 +22,11 @@ storeSuggestedContent(content);
       <p class="subtitle is-3">This is our suggestion for {{ genre.toLocaleLowerCase() }} {{ type }} to binge on.</p>
       <hr />
 
-      <LazyShareModal v-if="sharePopup" />
+      <LazyShareModal v-if="sharing" :content="content" :type="type" @close="sharing = false" />
 
       <ContentCard :content="content">
         <template #footer>
-          <ContentCardFooter />
+          <ContentCardFooter @share="sharing = true" />
         </template>
       </ContentCard>
     </div>

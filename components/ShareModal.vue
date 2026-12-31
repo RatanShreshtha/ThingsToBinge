@@ -1,13 +1,15 @@
 <script setup>
-import { storeToRefs } from 'pinia';
-import { useSuggestionStore } from '~/stores/suggestion';
-const store = useSuggestionStore();
-const { closeSharePopup } = store;
-
-const { sharePopup, suggestedContent } = storeToRefs(store);
-const {
-  params: { type }
-} = useRoute();
+const props = defineProps({
+  content: {
+    type: Object,
+    required: true
+  },
+  type: {
+    type: String,
+    required: true
+  }
+});
+defineEmits(['close']);
 
 const socialMedias = [
   { network: 'email', name: 'Email', icon: 'fa-regular fa-envelope', color: '#333333' },
@@ -20,18 +22,12 @@ const socialMedias = [
   { network: 'whatsapp', name: 'Whatsapp', icon: 'fa-brands fa-whatsapp', color: '#25d366' }
 ];
 
-const shareTitle = computed(() => {
-  return suggestedContent.value.name ? suggestedContent.value.name : suggestedContent.value.title;
-});
-
-const shareUrl = computed(() => {
-  return `${window.location.origin}/share/${type}/${suggestedContent.value.id}`;
-});
+const shareUrl = computed(() => `${window.location.origin}/share/${props.type}/${props.content.id}`);
 </script>
 
 <template>
-  <article class="modal" :class="{ 'is-active': sharePopup }">
-    <section class="modal-background" @click="closeSharePopup()"></section>
+  <article class="modal is-active">
+    <section class="modal-background" @click="$emit('close')"></section>
     <section class="modal-content">
       <div class="box">
         <h1 class="title">Share</h1>
@@ -44,8 +40,8 @@ const shareUrl = computed(() => {
                 <ShareNetwork
                   :network="socialMedia.network"
                   :url="shareUrl"
-                  :title="shareTitle"
-                  :description="suggestedContent.overview"
+                  :title="content.title"
+                  :description="content.overview"
                 >
                   <span class="icon is-large">
                     <i :class="socialMedia.icon" :style="`color: ${socialMedia.color};`"></i>
@@ -58,6 +54,6 @@ const shareUrl = computed(() => {
         </nav>
       </div>
     </section>
-    <button class="modal-close is-large" aria-label="close" @click="closeSharePopup()"></button>
+    <button class="modal-close is-large" aria-label="close" @click="$emit('close')"></button>
   </article>
 </template>

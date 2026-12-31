@@ -1,7 +1,7 @@
-export default defineNuxtRouteMiddleware((to) => {
-  const type = to.params.type;
+import { isMediaType } from '~~/utils/catalog';
 
-  if (!(type === 'tv' || type === 'movie')) {
+export default defineNuxtRouteMiddleware((to) => {
+  if (!isMediaType(to.params.type)) {
     return abortNavigation();
   }
 });

@@ -9,6 +9,7 @@
     "lint:js": "eslint --ext \".ts,.vue\" --ignore-path .gitignore .",
     "lint:prettier": "prettier --check .",
     "lint": "npm run lint:js && npm run lint:prettier",
+    "test": "node --test \"tests/*.test.ts\"",
     "lintfix": "prettier --write --list-different . && npm run lint:js --fix"
   },
   "devDependencies": {
@@ -16,11 +17,9 @@
     "@nuxt/image-edge": "^1.0.0-27968280.9739e4d",
     "@nuxtjs/eslint-config-typescript": "^12.0.0",
     "@nuxtjs/robots": "^3.0.0",
-    "@pinia/nuxt": "^0.4.9",
     "@typescript-eslint/parser": "^5.56.0",
     "@vite-pwa/nuxt": "^0.0.7",
     "@vueuse/core": "^9.13.0",
-    "@vueuse/math": "^9.13.0",
     "@vueuse/nuxt": "^9.13.0",
     "bulma": "^0.9.4",
     "eslint": "^8.36.0",
@@ -29,7 +28,6 @@
     "node-sass": "^8.0.0",
     "nuxt": "^3.4.3",
     "nuxt-gtag": "^0.3.0",
-    "pinia": "^2.0.35",
     "prettier": "^2.8.7",
     "sass": "^1.59.3",
     "typescript": "^5.0.2",

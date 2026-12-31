@@ -1,6 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  modules: ['nuxt-gtag', '@nuxt/image-edge', '@nuxtjs/robots', '@vite-pwa/nuxt', '@vueuse/nuxt', '@pinia/nuxt'],
+  modules: ['nuxt-gtag', '@nuxt/image-edge', '@nuxtjs/robots', '@vite-pwa/nuxt', '@vueuse/nuxt'],
   app: {
     head: {
       title: 'ThingsToBinge',
