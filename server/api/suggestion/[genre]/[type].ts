@@ -7,13 +7,5 @@ export default defineEventHandler((event) => {
     throw createError({ statusCode: 404 });
   }
 
-  const { region = 'IN', language = 'en-IN' } = getQuery(event);
-
-  return pickSuggestion(useTmdb(), {
-    type,
-    // Router params arrive URL-encoded, e.g. "Science%20Fiction".
-    genre: decodeURIComponent(genre),
-    region: String(region),
-    language: String(language)
-  });
+  return pickSuggestion(useTmdb(), { type, genre: decodeParam(genre), ...parseLocale(getQuery(event)) });
 });

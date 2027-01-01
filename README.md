@@ -1,42 +1,32 @@
-# Nuxt 3 Minimal Starter
+# ThingsToBinge
 
-Look at the [Nuxt 3 documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Suggests a random movie or TV show to binge on, by genre. Built with Nuxt 3; data from TMDB, watch providers from JustWatch.
 
 ## Setup
 
-Make sure to install the dependencies:
+Needs Node 22.18 or newer.
 
 ```bash
-# yarn
-yarn install
-
-# npm
 npm install
-
-# pnpm
-pnpm install
 ```
 
-## Development Server
+Create a `.env` file with a [TMDB API key](https://www.themoviedb.org/settings/api):
 
-Start the development server on http://localhost:3000
+```
+TMDB_API_KEY=your-key
+TMDB_API_BASE_URL=https://api.themoviedb.org/3
+```
 
 ```bash
 npm run dev
 ```
 
-## Production
-
-Build the application for production:
+## Checks
 
 ```bash
-npm run build
+npm run lint
+npm run typecheck
+npm test
+npx playwright install firefox   # once
+npm run test:e2e                 # needs no API key
 ```
-
-Locally preview production build:
-
-```bash
-npm run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.

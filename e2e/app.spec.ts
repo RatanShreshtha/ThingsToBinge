@@ -29,7 +29,7 @@ test('browses from home to a TV suggestion', async ({ page }) => {
   await expect(page.getByRole('heading', heading('Sci-Fi & Fantasy tv'))).toBeVisible();
   await expect(page.getByRole('article')).toContainText('Dark');
   await expect(page.getByRole('article')).toContainText('Release Date: 01 December, 2017');
-  await expect(page.getByRole('article')).toContainText('Actors: Louis Hofmann');
+  await expect(page.getByRole('article')).toContainText('Cast: Louis Hofmann');
   await expect(page.getByRole('article')).toContainText('Netflix');
   await expect(page.getByRole('article')).not.toContainText('Budget');
 });
@@ -128,4 +128,23 @@ test('the API rejects unknown types, genres and ids', async ({ request }) => {
   for (const path of ['/api/genres/books', '/api/suggestion/Nope/tv', '/api/content/tv/abc']) {
     expect((await request.get(path)).status(), path).toBe(404);
   }
+});
+
+test('a shared link has a preview, and credits the data sources', async ({ page, request }) => {
+  const html = await (await request.get('/share/movie/603')).text();
+  expect(html).toContain('<meta property="og:title" content="The Matrix">');
+
+  await page.goto('/share/tv/42');
+  await expect(page.getByRole('article')).toContainText('Data by JustWatch');
+  await expect(page.getByText('not endorsed, certified, or otherwise approved by TMDB')).toBeVisible();
+});
+
+test('the mobile menu closes after navigating', async ({ page }) => {
+  await page.setViewportSize({ width: 400, height: 800 });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'menu' }).click();
+  await page.getByRole('navigation').getByRole('link', { name: 'About' }).click();
+
+  await expect(page.getByRole('heading', heading('ThingsToBinge'))).toBeVisible();
+  await expect(page.locator('.navbar-menu')).not.toHaveClass(/is-active/);
 });

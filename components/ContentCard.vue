@@ -7,8 +7,7 @@ const details = computed(() =>
   [
     ['Genres', props.content.genres],
     ['Spoken Languages', props.content.spokenLanguages],
-    ['Actors', props.content.actors],
-    ['Actresses', props.content.actresses],
+    ['Cast', props.content.cast],
     ['Writers', props.content.writers],
     ['Directors', props.content.directors],
     ['Production Companies', props.content.productionCompanies]
@@ -65,6 +64,7 @@ const facts = computed(() =>
 
           <div v-if="content.watchProviders.length" class="block">
             <p><strong>Available On:</strong></p>
+            <p class="is-size-7">Data by <a href="https://www.justwatch.com" target="_blank">JustWatch</a></p>
 
             <template v-for="{ kind, providers } in content.watchProviders" :key="kind">
               <p>
