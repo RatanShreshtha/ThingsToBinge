@@ -14,6 +14,8 @@ export default defineNuxtConfig({
     }
   },
   css: ['assets/main.scss', '@fortawesome/fontawesome-free/css/all.css'],
+  // Inlining would repeat all of Bulma and Font Awesome in every page; a linked file is cached once.
+  features: { inlineStyles: false },
   routeRules: {
     '/': { prerender: true },
     '/genres/**': { ssr: true },
