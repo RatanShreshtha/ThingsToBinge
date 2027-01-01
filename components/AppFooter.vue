@@ -25,6 +25,14 @@
         </span>
       </p>
 
+      <p>
+        <a href="https://www.themoviedb.org" target="_blank">
+          <img src="/brand/tmdb.svg" alt="TMDB" width="64" />
+        </a>
+        <br />
+        This website uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.
+      </p>
+
       <p>Icons by <a href="https://icons8.com" target="_blank">Icons8</a></p>
     </div>
   </footer>

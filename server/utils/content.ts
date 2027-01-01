@@ -46,8 +46,7 @@ export const toContent = (type: MediaType, details: any, region: string): Conten
     posterUrl: image('w500', details.poster_path),
     genres: names(details.genres),
     spokenLanguages: names(details.spoken_languages, 'english_name'),
-    actors: names(cast.filter((person) => person.gender === 2)),
-    actresses: names(cast.filter((person) => person.gender === 1)),
+    cast: names(cast),
     // TV credits often lack a writing job for the show's writers, so also count what they are known for.
     writers: names(
       crew.filter((person) => person.department === 'Writing' || (!movie && person.known_for_department === 'Writing'))

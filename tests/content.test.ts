@@ -55,11 +55,10 @@ test('builds a display-ready movie', () => {
   assert.equal(content.productionCompanies, 'Village Roadshow (US), Silver');
 });
 
-test('splits cast by gender and lists each crew name once', () => {
+test('lists the whole cast, and each crew name once', () => {
   const content = toContent('movie', movie, 'IN');
 
-  assert.equal(content.actors, 'Keanu');
-  assert.equal(content.actresses, 'Carrie-Anne');
+  assert.equal(content.cast, 'Keanu, Carrie-Anne, Unlisted');
   assert.equal(content.writers, 'Lana');
   assert.equal(content.directors, 'Lana');
 });

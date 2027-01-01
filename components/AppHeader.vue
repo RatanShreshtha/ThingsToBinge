@@ -1,6 +1,14 @@
 <script setup>
 const state = reactive({ isExpanded: false });
 
+const route = useRoute();
+watch(
+  () => route.path,
+  () => {
+    state.isExpanded = false;
+  }
+);
+
 const toggleNavbar = () => {
   state.isExpanded = !state.isExpanded;
 };

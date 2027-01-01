@@ -1,6 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  modules: ['nuxt-gtag', '@nuxt/image-edge', '@nuxtjs/robots', '@vite-pwa/nuxt', '@vueuse/nuxt'],
+  modules: ['nuxt-gtag', '@nuxt/image', '@vite-pwa/nuxt', '@vueuse/nuxt'],
   app: {
     head: {
       title: 'ThingsToBinge',
@@ -15,11 +15,11 @@ export default defineNuxtConfig({
   },
   css: ['assets/main.scss', '@fortawesome/fontawesome-free/css/all.css'],
   routeRules: {
-    '/': { static: true },
+    '/': { prerender: true },
     '/genres/**': { ssr: true },
-    '/share/**': { ssr: false },
+    '/share/**': { ssr: true },
     '/suggestion/**': { ssr: false },
-    '/about': { static: true }
+    '/about': { prerender: true }
   },
   image: { provider: 'netlify' },
   pwa: {
@@ -65,9 +65,6 @@ export default defineNuxtConfig({
     workbox: {
       // Pages need the server, and '/' is not precached, so there is nothing to fall back to.
       navigateFallback: null
-    },
-    client: {
-      installPrompt: true
     },
     devOptions: {
       enabled: true,

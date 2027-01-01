@@ -12,7 +12,7 @@
             <li>
               <span class="icon-text">
                 <span class="icon">
-                  <img src="~/assets/logos/html-5.svg" />
+                  <img src="~/assets/logos/html-5.svg" alt="" />
                 </span>
                 <span>HTML</span>
               </span>
@@ -20,7 +20,7 @@
             <li>
               <span class="icon-text">
                 <span class="icon">
-                  <img src="~/assets/logos/css-3.svg" />
+                  <img src="~/assets/logos/css-3.svg" alt="" />
                 </span>
                 <span>CSS</span>
               </span>
@@ -28,7 +28,7 @@
             <li>
               <span class="icon-text">
                 <span class="icon">
-                  <img src="~/assets/logos/javascript.svg" />
+                  <img src="~/assets/logos/javascript.svg" alt="" />
                 </span>
                 <span>JavaScript</span>
               </span>
@@ -36,7 +36,7 @@
             <li>
               <span class="icon-text">
                 <span class="icon">
-                  <img src="~/assets/logos/bulma.svg" />
+                  <img src="~/assets/logos/bulma.svg" alt="" />
                 </span>
                 <span>Bulma</span>
               </span>
@@ -44,28 +44,9 @@
             <li>
               <span class="icon-text">
                 <span class="icon">
-                  <img src="~/assets/logos/nuxt-icon.svg" />
+                  <img src="~/assets/logos/nuxt-icon.svg" alt="" />
                 </span>
                 <span>Nuxt</span>
-              </span>
-            </li>
-          </ul>
-          <li>Backend-End</li>
-          <ul>
-            <li>
-              <span class="icon-text">
-                <span class="icon">
-                  <img src="~/assets/logos/postgresql.svg" />
-                </span>
-                <span>Postgres</span>
-              </span>
-            </li>
-            <li>
-              <span class="icon-text">
-                <span class="icon">
-                  <img src="~/assets/logos/supabase-icon.svg" />
-                </span>
-                <span>Supabase</span>
               </span>
             </li>
           </ul>
@@ -74,23 +55,14 @@
             <li>
               <span class="icon-text">
                 <span class="icon">
-                  <img src="~/assets/logos/netlify-icon.svg" />
+                  <img src="~/assets/logos/netlify-icon.svg" alt="" />
                 </span>
                 <span>Netlify</span>
-              </span>
-            </li>
-            <li>
-              <span class="icon-text">
-                <span class="icon">
-                  <img src="~/assets/logos/google-domains-icon.svg" />
-                </span>
-                <span>Google Domains</span>
               </span>
             </li>
           </ul>
           <li>Content & Watch Providers</li>
           <ul>
-            <li><a href="https://www.omdbapi.com" target="_blank">The Open Movie Database (OMDb)</a></li>
             <li><a href="https://www.themoviedb.org" target="_blank">The Movie Database (TMDB)</a></li>
             <li><a href="https://www.justwatch.com" target="_blank">JustWatch</a></li>
           </ul>

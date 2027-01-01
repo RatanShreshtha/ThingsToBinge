@@ -7,8 +7,9 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 404 });
   }
 
-  const { region = 'IN', language = 'en-IN' } = getQuery(event);
-  const details = await useTmdb().details(type, id, String(language));
+  const { region, language } = parseLocale(getQuery(event));
+  const details = await useTmdb().details(type, id, language);
+  cacheOnCdn(event);
 
-  return toContent(type, details, String(region));
+  return toContent(type, details, region);
 });

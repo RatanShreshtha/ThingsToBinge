@@ -65,3 +65,17 @@ test('a TMDB 404 stays a 404, everything else is a 502', async () => {
     await assert.rejects(tmdb.genres('movie'), { statusCode: expected });
   }
 });
+
+test('never retries, and logs the failing path without the key', async (t) => {
+  const log = t.mock.method(console, 'error', () => {});
+  let retry: number | undefined;
+  const tmdb = createTmdb({ apiKey: 'SECRET' }, (_url, options) => {
+    retry = options.retry;
+    return Promise.reject(Object.assign(new Error('SECRET'), { statusCode: 429 }));
+  });
+
+  await assert.rejects(tmdb.genres('tv'));
+
+  assert.equal(retry, 0);
+  assert.deepEqual(log.mock.calls[0].arguments, ['TMDB /genre/tv/list failed with 429']);
+});

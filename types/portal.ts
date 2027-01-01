@@ -15,8 +15,7 @@ export type Content = {
   posterUrl: string | null;
   genres: string;
   spokenLanguages: string;
-  actors: string;
-  actresses: string;
+  cast: string;
   writers: string;
   directors: string;
   productionCompanies: string;

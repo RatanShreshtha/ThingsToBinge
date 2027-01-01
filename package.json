@@ -11,31 +11,33 @@
     "lint": "npm run lint:js && npm run lint:prettier",
     "test": "node --test \"tests/*.test.ts\"",
     "test:e2e": "playwright test",
-    "lintfix": "prettier --write --list-different . && npm run lint:js --fix"
+    "lintfix": "prettier --write --list-different . && npm run lint:js --fix",
+    "typecheck": "nuxt typecheck"
   },
   "devDependencies": {
     "@fortawesome/fontawesome-free": "^6.3.0",
-    "@nuxt/image-edge": "^1.0.0-27968280.9739e4d",
+    "@nuxt/image": "^1.11.0",
     "@nuxtjs/eslint-config-typescript": "^12.0.0",
-    "@nuxtjs/robots": "^3.0.0",
     "@playwright/test": "^1.49.1",
+    "@types/node": "^22.20.8",
+    "@typescript-eslint/eslint-plugin": "^5.62.0",
     "@typescript-eslint/parser": "^5.56.0",
-    "@vite-pwa/nuxt": "^0.0.7",
-    "@vueuse/core": "^9.13.0",
-    "@vueuse/nuxt": "^9.13.0",
+    "@vite-pwa/nuxt": "^1.1.0",
+    "@vueuse/core": "^13.9.0",
+    "@vueuse/nuxt": "^13.9.0",
     "bulma": "^0.9.4",
     "eslint": "^8.36.0",
     "eslint-config-prettier": "^8.8.0",
     "eslint-plugin-prettier": "^4.2.1",
-    "node-sass": "^8.0.0",
-    "nuxt": "^3.4.3",
-    "nuxt-gtag": "^0.3.0",
+    "nuxt": "^3.21.11",
+    "nuxt-gtag": "^3.0.3",
     "prettier": "^2.8.7",
-    "sass": "^1.59.3",
-    "typescript": "^5.0.2",
-    "vue-social-sharing": "^4.0.0-alpha4"
+    "sass": "^1.93.0",
+    "typescript": "~5.9.0",
+    "vue-social-sharing": "^4.0.0-alpha4",
+    "vue-tsc": "^3.1.0"
   },
-  "overrides": {
-    "vue": "latest"
+  "engines": {
+    "node": ">=22.18"
   }
 }
