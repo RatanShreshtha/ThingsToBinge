@@ -98,6 +98,14 @@ test('falls back to the default region when the location lookup is down', async 
   await expect(page.getByRole('article')).toContainText('Netflix');
 });
 
+test('shows an error when genres fail to load while browsing', async ({ page }) => {
+  await page.route('**/api/genres/tv', (route) => route.fulfill({ status: 502 }));
+  await page.goto('/');
+  await page.locator('a.button', { hasText: 'TV' }).click();
+
+  await expect(page.getByRole('heading', heading('Could not load genres'))).toBeVisible();
+});
+
 test('shows an error for a title that does not exist', async ({ page }) => {
   await page.goto('/share/tv/999');
 

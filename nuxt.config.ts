@@ -63,13 +63,11 @@ export default defineNuxtConfig({
       ]
     },
     workbox: {
-      navigateFallback: '/'
+      // Pages need the server, and '/' is not precached, so there is nothing to fall back to.
+      navigateFallback: null
     },
     client: {
-      installPrompt: true,
-      // you don't need to include this: only for testing purposes
-      // if enabling periodic sync for update use 1 hour or so (periodicSyncForUpdates: 3600)
-      periodicSyncForUpdates: 20
+      installPrompt: true
     },
     devOptions: {
       enabled: true,

@@ -30,7 +30,7 @@ test('TV content uses TV fields', () => {
   assert.equal(content.releaseDate, '01 December, 2017');
   assert.equal(content.runtime, '60 min');
   assert.equal(content.posterUrl, 'https://image.tmdb.org/t/p/w500/p.jpg');
-  assert.equal(content.writers, 'Jantje');
+  assert.equal(content.writers, 'Jantje, Baran');
   assert.equal(content.directors, 'Baran');
 });
 

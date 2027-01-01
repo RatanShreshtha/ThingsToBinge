@@ -48,7 +48,10 @@ export const toContent = (type: MediaType, details: any, region: string): Conten
     spokenLanguages: names(details.spoken_languages, 'english_name'),
     actors: names(cast.filter((person) => person.gender === 2)),
     actresses: names(cast.filter((person) => person.gender === 1)),
-    writers: names(crew.filter((person) => person.department === 'Writing')),
+    // TV credits often lack a writing job for the show's writers, so also count what they are known for.
+    writers: names(
+      crew.filter((person) => person.department === 'Writing' || (!movie && person.known_for_department === 'Writing'))
+    ),
     directors: names(crew.filter((person) => person.job === 'Director')),
     productionCompanies: (details.production_companies ?? [])
       .map((company: any) => (company.origin_country ? `${company.name} (${company.origin_country})` : company.name))

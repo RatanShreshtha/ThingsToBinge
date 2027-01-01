@@ -87,3 +87,10 @@ test('survives a response with only an id', () => {
   assert.equal(content.rating, 0);
   assert.equal(content.voteCount, 0);
 });
+
+test('TV also lists people known for writing; movies only list this title’s writing jobs', () => {
+  const credits = { crew: [{ name: 'Cheo', department: 'Production', known_for_department: 'Writing' }] };
+
+  assert.equal(toContent('tv', { id: 1, credits }, 'IN').writers, 'Cheo');
+  assert.equal(toContent('movie', { id: 1, credits }, 'IN').writers, '');
+});
