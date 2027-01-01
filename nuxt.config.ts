@@ -66,7 +66,9 @@ export default defineNuxtConfig({
     },
     workbox: {
       // Pages need the server, and '/' is not precached, so there is nothing to fall back to.
-      navigateFallback: null
+      navigateFallback: null,
+      // Keep scripts and styles for repeat visits; newer versions of the module save none by default.
+      globPatterns: ['**/*.{js,css}']
     },
     devOptions: {
       enabled: true,
