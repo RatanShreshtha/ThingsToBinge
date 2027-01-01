@@ -8,30 +8,40 @@ export const resolveViewerLocale = async (
   storage: Pick<Storage, 'getItem' | 'setItem'>,
   lookup: () => Promise<{ country?: string; languages?: string }>
 ): Promise<Locale> => {
+  // Storage can be blocked, full or corrupted; none of that should cost the viewer their locale.
   try {
     const cached = storage.getItem(KEY);
 
     if (cached) {
       return JSON.parse(cached);
     }
-
-    const { country, languages } = await lookup();
-
-    // ipapi.co reports rate limiting as a body without these fields.
-    if (!country) {
-      return FALLBACK;
-    }
-
-    const locale = { region: country, language: languages?.split(',')[0] || FALLBACK.language };
-    storage.setItem(KEY, JSON.stringify(locale));
-
-    return locale;
   } catch {
+    // Look it up again.
+  }
+
+  const { country, languages } = await lookup().catch(() => ({ country: '', languages: '' }));
+
+  // ipapi.co reports rate limiting as a body without these fields.
+  if (!country) {
     return FALLBACK;
   }
+
+  const locale = { region: country, language: languages?.split(',')[0] || FALLBACK.language };
+
+  try {
+    storage.setItem(KEY, JSON.stringify(locale));
+  } catch {
+    // Not cached, so the next page looks it up again.
+  }
+
+  return locale;
 };
 
 export default () =>
-  resolveViewerLocale(window.sessionStorage, () =>
-    $fetch('https://ipapi.co/json/', { signal: AbortSignal.timeout(3000) })
+  resolveViewerLocale(
+    {
+      getItem: (key) => window.sessionStorage.getItem(key),
+      setItem: (key, value) => window.sessionStorage.setItem(key, value)
+    },
+    () => $fetch('https://ipapi.co/json/', { signal: AbortSignal.timeout(3000) })
   );
