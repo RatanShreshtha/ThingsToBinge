@@ -1,7 +1,5 @@
 <script setup>
-import { useSuggestionStore } from '~/stores/suggestion';
-const store = useSuggestionStore();
-const { openSharePopup } = store;
+defineEmits(['share']);
 
 const handleRefresh = () => {
   reloadNuxtApp({ ttl: 1000 });
@@ -10,7 +8,7 @@ const handleRefresh = () => {
 
 <template>
   <footer class="card-footer">
-    <a href="#" class="card-footer-item" @click="handleRefresh()">
+    <a href="#" class="card-footer-item" @click.prevent="handleRefresh()">
       <span class="icon-text">
         <span class="icon">
           <i class="fa-solid fa-rotate"></i>
@@ -18,7 +16,7 @@ const handleRefresh = () => {
         <span>Refresh</span>
       </span>
     </a>
-    <a href="#" class="card-footer-item" @click="openSharePopup()">
+    <a href="#" class="card-footer-item" @click.prevent="$emit('share')">
       <span class="icon-text">
         <span class="icon">
           <i class="fa-solid fa-share"></i>

@@ -2,7 +2,7 @@
 import useGenres from '~~/composables/useGenres';
 
 definePageMeta({
-  middleware: ['ip-geo-location', 'validate-type']
+  middleware: ['validate-type']
 });
 
 const route = useRoute();

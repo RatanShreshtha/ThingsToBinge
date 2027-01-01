@@ -1,58 +1,30 @@
+export type MediaType = 'movie' | 'tv';
+
 export type Genre = {
   id: number;
   name: string;
 };
 
-export type Cast = {
-  adult: boolean;
-  gender: number;
-  id: number;
-  known_for_department: string;
-  name: string;
-  original_name: string;
-  profile_path: string;
-};
-
-export type Crew = {
-  adult: boolean;
-  gender: number;
-  id: number;
-  known_for_department: string;
-  name: string;
-  original_name: string;
-  profile_path: string;
-};
-
-export type Language = {
-  english_name: string;
-  iso_639_1: string;
-  name: string;
-};
-
+// Display-ready: empty string or null means "unknown", and the UI hides it.
 export type Content = {
   id: number;
-  imdb_id: string;
-  name: string;
+  title: string;
+  originalTitle: string;
   tagline: string;
   overview: string;
-  poster_path: string;
+  posterUrl: string | null;
+  genres: string;
+  spokenLanguages: string;
+  actors: string;
+  actresses: string;
   writers: string;
   directors: string;
-
-  adult: boolean;
-  backdrop_path: string;
-  budget: number;
-  revenue: number;
-  genres: Genre[];
-  actors: Cast[];
-  actresses: Cast[];
-  spoken_languages: Language[];
-  vote_average: number;
-  vote_count: number;
-  release_date: string;
-};
-
-export type IpGeoLocation = {
-  languages: string;
-  country: string;
+  productionCompanies: string;
+  runtime: string;
+  rating: number;
+  voteCount: number;
+  budget: string;
+  revenue: string;
+  releaseDate: string;
+  watchProviders: { kind: string; providers: { id: number; name: string; logoUrl: string | null }[] }[];
 };

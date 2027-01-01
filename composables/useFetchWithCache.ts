@@ -9,10 +9,7 @@ export default async <T>(url: string) => {
     const { data, error } = await useFetch<T>(url);
 
     if (error.value) {
-      throw createError({
-        ...error.value,
-        statusMessage: `Could not fetch data from ${url}`
-      });
+      throw createError({ statusCode: error.value.statusCode, statusMessage: 'Could not load genres', fatal: true });
     }
 
     cache.value = data.value as T;

@@ -1,9 +1,11 @@
-export default defineEventHandler(async (event) => {
-  const { type } = event.context.params;
-  const { tmdbApiKey } = useRuntimeConfig();
+import { isMediaType } from '~~/utils/catalog';
 
-  const uri = `https://api.themoviedb.org/3/genre/${type}/list?api_key=${tmdbApiKey}`;
-  const { genres } = await $fetch(uri);
+export default defineEventHandler((event) => {
+  const { type } = event.context.params!;
 
-  return genres;
+  if (!isMediaType(type)) {
+    throw createError({ statusCode: 404 });
+  }
+
+  return useTmdb().genres(type);
 });

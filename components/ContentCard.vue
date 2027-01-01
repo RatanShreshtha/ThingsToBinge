@@ -1,10 +1,30 @@
-<script setup>
-defineProps({
-  content: {
-    type: Object,
-    required: true
-  }
-});
+<script setup lang="ts">
+import type { Content } from '~~/types/portal';
+
+const props = defineProps<{ content: Content }>();
+
+const details = computed(() =>
+  [
+    ['Genres', props.content.genres],
+    ['Spoken Languages', props.content.spokenLanguages],
+    ['Actors', props.content.actors],
+    ['Actresses', props.content.actresses],
+    ['Writers', props.content.writers],
+    ['Directors', props.content.directors],
+    ['Production Companies', props.content.productionCompanies]
+  ].filter(([, value]) => value)
+);
+
+const facts = computed(() =>
+  [
+    ['Runtime', props.content.runtime],
+    ['Ratings', props.content.rating],
+    ['Total Votes', props.content.voteCount],
+    ['Budget', props.content.budget],
+    ['Revenue', props.content.revenue],
+    ['Release Date', props.content.releaseDate]
+  ].filter(([, value]) => value !== '')
+);
 </script>
 
 <template>
@@ -13,76 +33,59 @@ defineProps({
       <div class="columns is-multiline">
         <div class="column is-full">
           <p class="title">
-            {{ content.name }}{{ content.title }}
-            <span v-if="content.name != content.original_name || content.title != content.original_title">
-              ({{ content.original_name }}{{ content.original_title }})
-            </span>
+            {{ content.title }}
+            <span v-if="content.originalTitle">({{ content.originalTitle }})</span>
           </p>
           <p v-if="content.tagline" class="subtitle">
             {{ content.tagline }}
           </p>
         </div>
 
-        <div class="column is-one-third">
+        <div v-if="content.posterUrl" class="column is-one-third">
           <figure class="image is-2by3">
-            <img :src="`https://image.tmdb.org/t/p/w400/${content.poster_path}`" :alt="content.title" />
+            <img :src="content.posterUrl" :alt="content.title" />
           </figure>
         </div>
 
-        <div class="column is-two-thirds">
+        <div class="column">
           <div class="block">
             <p><strong>Overview:</strong> {{ content.overview }}</p>
           </div>
           <div class="block">
-            <p><strong>Genres:</strong> {{ content.genres }}</p>
-            <p><strong>Spoken Languages:</strong> {{ content.spoken_languages }}</p>
-            <p><strong>Actors:</strong> {{ content.actors }}</p>
-            <p><strong>Actresses:</strong> {{ content.actresses }}</p>
-            <p><strong>Writers:</strong> {{ content.writers }}</p>
-            <p><strong>Directors:</strong> {{ content.directors }}</p>
-            <p><strong>Production Companies:</strong> {{ content.production_companies }}</p>
+            <p v-for="[label, value] in details" :key="label">
+              <strong>{{ label }}:</strong> {{ value }}
+            </p>
           </div>
 
           <div class="block">
-            <p><strong>Runtime:</strong> {{ content.runtime }}</p>
-            <p>
-              <strong>Ratings:</strong>
-              {{ content.vote_average }}
+            <p v-for="[label, value] in facts" :key="label">
+              <strong>{{ label }}:</strong> {{ value }}
             </p>
-            <p><strong>Total Votes:</strong> {{ content.vote_count }}</p>
-
-            <p><strong>Budget:</strong> ${{ content.budget }}.00</p>
-            <p><strong>Revenue:</strong> ${{ content.revenue }}.00</p>
-            <p><strong>Release Date:</strong> {{ content.release_date }}</p>
           </div>
 
-          <div v-if="content.watch_providers" class="block">
+          <div v-if="content.watchProviders.length" class="block">
             <p><strong>Available On:</strong></p>
 
-            <template v-for="(providers, kind) in content.watch_providers" :key="kind">
-              <template v-if="providers.length > 0">
-                <p>
-                  <strong>{{ kind }}</strong>
-                </p>
+            <template v-for="{ kind, providers } in content.watchProviders" :key="kind">
+              <p>
+                <strong>{{ kind }}</strong>
+              </p>
 
-                <nav class="level is-mobile">
-                  <div class="level-left">
-                    <a
-                      v-for="provider in providers"
-                      :key="`${kind}-${provider.provider_id}`"
-                      class="level-item"
-                      :title="provider.provider_name"
-                    >
-                      <figure class="image is-32x32">
-                        <img
-                          :src="`https://image.tmdb.org/t/p/w200/${provider.logo_path}`"
-                          :alt="provider.provider_name"
-                        />
-                      </figure>
-                    </a>
-                  </div>
-                </nav>
-              </template>
+              <nav class="level is-mobile">
+                <div class="level-left">
+                  <a
+                    v-for="provider in providers"
+                    :key="`${kind}-${provider.id}`"
+                    class="level-item"
+                    :title="provider.name"
+                  >
+                    <figure v-if="provider.logoUrl" class="image is-32x32">
+                      <img :src="provider.logoUrl" :alt="provider.name" />
+                    </figure>
+                    <span v-else>{{ provider.name }}</span>
+                  </a>
+                </div>
+              </nav>
             </template>
           </div>
         </div>

@@ -10,3 +10,7 @@ dist
 
 # Local Netlify folder
 .netlify
+
+# Playwright output
+test-results
+playwright-report

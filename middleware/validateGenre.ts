@@ -1,19 +1,10 @@
 import useGenres from '~~/composables/useGenres';
+import { findGenre } from '~~/utils/catalog';
 
 export default defineNuxtRouteMiddleware(async (to) => {
-  let go = false;
-  const type = to.params.type;
-  const genre = to.params.genre;
+  const genres = await useGenres(to.params.type as string);
 
-  const genres = await useGenres(type);
-
-  for (const genreObj of genres._rawValue) {
-    if (genre === genreObj.name) {
-      go = true;
-    }
-  }
-
-  if (!go) {
+  if (!findGenre(genres.value ?? [], to.params.genre)) {
     return abortNavigation();
   }
 });

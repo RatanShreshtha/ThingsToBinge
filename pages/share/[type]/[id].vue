@@ -1,10 +1,10 @@
 <script setup lang="ts">
 definePageMeta({
-  middleware: ['ip-geo-location', 'validate-type']
+  middleware: ['validate-type']
 });
 
 const route = useRoute();
-const { id, type } = route.params;
+const { id, type } = route.params as { id: string; type: string };
 
 const content = await useContent(type, id);
 </script>
